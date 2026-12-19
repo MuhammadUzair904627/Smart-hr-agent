@@ -1,0 +1,51 @@
+export class ApiError extends Error {
+    constructor(public status: number, message: string) {
+        super(message);
+        this.name = "ApiError";
+    }
+}
+
+import { authApi } from './auth';
+import { jobsApi } from './jobs';
+import { interviewsApi } from './interviews';
+import { applicationsApi } from './applications';
+
+export { authApi };
+export { jobsApi };
+export { interviewsApi };
+export { applicationsApi };
+export { apiClient } from './client';
+export { candidatesApi } from './candidates';
+export { codingApi } from './coding';
+export { integrationsApi } from './integrations';
+
+// Compatibility export for legacy code
+export const api = {
+    jobs: {
+        list: () => jobsApi.getPublic(),
+        get: (id: string) => jobsApi.getById(id),
+    },
+    interviews: {
+        getSession: (token: string) => interviewsApi.getSession(token),
+        sendMessage: (token: string, message: string) => interviewsApi.sendMessage(token, message),
+        create: (applicationId: number) => interviewsApi.create(applicationId),
+        startInterview: (token: string) => interviewsApi.startInterview(token),
+        uploadRecording: (token: string, blob: Blob) => interviewsApi.uploadRecording(token, blob),
+        endVoiceInterview: (token: string) => interviewsApi.endVoiceInterview(token),
+    },
+    applications: {
+        guestApply: (data: any) => applicationsApi.guestApply(data),
+        list: () => applicationsApi.list(),
+        get: (id: string) => applicationsApi.get(id),
+        hire: (id: string) => applicationsApi.hire(id),
+        reject: (id: string) => applicationsApi.reject(id),
+        delete: (id: string) => applicationsApi.delete(id),
+        shortlist: (id: string) => applicationsApi.shortlist(id),
+        analyze: (id: string) => applicationsApi.analyze(id),
+        invite: (id: string, subject: string, message: string) => applicationsApi.invite(id, subject, message),
+<<<<<<< HEAD
+=======
+        updateStatus: (id: string, status: string) => applicationsApi.updateStatus(id, status),
+>>>>>>> 61ea92a2d5810a71903f0294e5dc0a2c8da32de6
+    },
+};
